@@ -1417,6 +1417,7 @@ export default function App() {
   const [suggestions, setSuggestions] = useState(INITIAL_SUGGESTIONS)
   const [suggestModal, setSuggestModal] = useState(null)
   const [createPrefill, setCreatePrefill] = useState('')
+  const [convertingSuggestionId, setConvertingSuggestionId] = useState(null)
   const [hasNewSuggestions, setHasNewSuggestions] = useState(true)
   const [demoBtnPulsing, setDemoBtnPulsing] = useState(true)
 
@@ -1783,6 +1784,11 @@ export default function App() {
       setNewestMacroId(newMacro.id)
       setTimeout(() => setNewestMacroId(null), 700)
       setShowCreateModal(false)
+      if (convertingSuggestionId) {
+        setSuggestions(p => p.filter(x => x.id !== convertingSuggestionId))
+        setConvertingSuggestionId(null)
+      }
+      setCreatePrefill('')
       addAdminLog({ icon: '✨', action: `Macro '${newMacro.name}' created — ${macroSummary(newMacro.actions)}`, time: timeNow(), agent: 'Kavya H' })
       addToast(`Macro '${newMacro.name}' created and available to ${adminMailbox?.name} agents.`)
     }
@@ -2568,7 +2574,7 @@ export default function App() {
                               <div style={{ fontSize: 13, fontWeight: 600, color: C.navy }}>{s.text}</div>
                               <div style={{ fontSize: 11, color: '#aaa', marginTop: 2 }}>{s.convRef} · {s.submittedBy} · {s.submittedAt}</div>
                             </div>
-                            <button onClick={() => { setCreatePrefill(s.text); setSuggestions(p => p.filter(x => x.id !== s.id)); setShowCreateModal(true) }}
+                            <button onClick={() => { setCreatePrefill(s.text); setConvertingSuggestionId(s.id); setShowCreateModal(true) }}
                               style={{ padding: '5px 12px', border: `1px solid ${C.hiver}`, borderRadius: 4, background: 'none', color: C.hiver, cursor: 'pointer', fontSize: 12, fontWeight: 600, flexShrink: 0 }}>
                               Convert to macro ▶
                             </button>
@@ -2633,7 +2639,7 @@ export default function App() {
           mailboxId={adminMailboxId}
           mailboxes={mailboxes}
           onSave={saveMacro}
-          onClose={() => { setShowCreateModal(false); setEditMacro(null); setCreatePrefill('') }}
+          onClose={() => { setShowCreateModal(false); setEditMacro(null); setCreatePrefill(''); setConvertingSuggestionId(null) }}
           editMacro={editMacro || null}
           prefillName={createPrefill}
         />
