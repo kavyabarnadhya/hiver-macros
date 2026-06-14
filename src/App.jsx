@@ -97,79 +97,85 @@ const INITIAL_MACROS = [
   // ── Customer Support
   { id: 'macro-1', name: 'Shipment Status Query', mailboxId: 'cx-care', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Ravi Kumar', status: 'Pending', tags: ['Shipment-Status'], priority: 'High', template: EMAIL_TEMPLATES[0].body },
-    usageCount: 22, createdAt: '2026-05-12', lastUsed: '2026-06-13', active: true,
+    usageCount: 22, createdAt: '2026-05-12', lastUsed: '2026-06-13', active: true, uneditedPct: 12,
     description: 'Routes to logistics team, sets Pending while investigation runs' },
   { id: 'macro-2', name: 'VIP Escalation', mailboxId: 'cx-care', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Priya Sharma', status: 'Open', tags: ['VIP', 'Urgent'], priority: 'Urgent', template: EMAIL_TEMPLATES[2].body },
-    usageCount: 8, createdAt: '2026-05-15', lastUsed: '2026-06-12', active: true,
+    usageCount: 8, createdAt: '2026-05-15', lastUsed: '2026-06-12', active: true, uneditedPct: 68,
     description: 'For Gold/Platinum accounts — escalates to senior agent immediately' },
   { id: 'macro-3', name: 'Refund Request', mailboxId: 'cx-care', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Amit Singh', status: 'Pending', tags: ['Refund'], priority: 'High', template: EMAIL_TEMPLATES[1].body },
-    usageCount: 17, createdAt: '2026-05-18', lastUsed: '2026-06-11', active: true,
+    usageCount: 17, createdAt: '2026-05-18', lastUsed: '2026-06-11', active: true, uneditedPct: 34,
     description: 'Routes to billing specialist, sends refund acknowledgement' },
   { id: 'macro-4', name: 'Damaged Goods — Return & Refund', mailboxId: 'cx-care', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Amit Singh', status: 'Pending', tags: ['Damaged', 'Returns'], priority: 'High', template: EMAIL_TEMPLATES[1].body },
-    usageCount: 11, createdAt: '2026-05-20', lastUsed: '2026-06-10', active: true,
+    usageCount: 11, createdAt: '2026-05-20', lastUsed: '2026-06-10', active: true, uneditedPct: 51,
     description: 'Tags as Damaged + Returns, routes to fulfilment specialist' },
   { id: 'macro-5', name: 'Address Change Request', mailboxId: 'cx-care', distribution: 'groups', distributedTo: [], distributedGroups: ['Tier 1 Support'],
     actions: { assign: 'Neha Patel', status: 'Open', tags: ['Address-Change'], priority: 'Medium', template: EMAIL_TEMPLATES[3].body },
-    usageCount: 9, createdAt: '2026-05-25', lastUsed: '2026-06-09', active: true,
+    usageCount: 9, createdAt: '2026-05-25', lastUsed: '2026-06-09', active: true, uneditedPct: 23,
     description: 'Confirms address update and notifies logistics' },
   { id: 'macro-6', name: 'Warranty Claim', mailboxId: 'cx-care', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Ravi Kumar', status: 'Pending', tags: ['Warranty'], priority: 'Medium', template: null },
-    usageCount: 5, createdAt: '2026-06-01', lastUsed: '2026-06-08', active: true,
+    usageCount: 5, createdAt: '2026-06-01', lastUsed: '2026-06-08', active: true, uneditedPct: null,
     description: 'Opens warranty investigation with logistics team' },
   { id: 'macro-7', name: 'Bulk Order Follow-up', mailboxId: 'cx-care', distribution: 'groups', distributedTo: [], distributedGroups: ['Tier 2 Escalation'],
     actions: { assign: 'Priya Sharma', status: 'Open', tags: ['Bulk-Order'], priority: 'Medium', template: EMAIL_TEMPLATES[4].body },
-    usageCount: 4, createdAt: '2026-06-02', lastUsed: '2026-06-07', active: true,
+    usageCount: 4, createdAt: '2026-06-02', lastUsed: '2026-06-07', active: true, uneditedPct: 78,
     description: 'Routes B2B bulk orders to senior sales agent' },
   // ── Billing & Finance
   { id: 'macro-8', name: 'Invoice Dispute', mailboxId: 'billing', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Kiran Mehta', status: 'Pending', tags: ['Invoice-Query', 'Dispute'], priority: 'High', template: EMAIL_TEMPLATES[5].body },
-    usageCount: 13, createdAt: '2026-05-10', lastUsed: '2026-06-12', active: true,
+    usageCount: 13, createdAt: '2026-05-10', lastUsed: '2026-06-12', active: true, uneditedPct: 29,
     description: 'Acknowledges dispute, routes to senior billing analyst' },
   { id: 'macro-9', name: 'Payment Failure Follow-up', mailboxId: 'billing', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Sunita Rao', status: 'Pending', tags: ['Payment-Failed'], priority: 'High', template: EMAIL_TEMPLATES[6].body },
-    usageCount: 19, createdAt: '2026-05-14', lastUsed: '2026-06-13', active: true,
+    usageCount: 19, createdAt: '2026-05-14', lastUsed: '2026-06-13', active: true, uneditedPct: 61,
     description: 'Sends payment failure notice with update instructions' },
   { id: 'macro-10', name: 'Subscription Cancellation', mailboxId: 'billing', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Kiran Mehta', status: 'Open', tags: ['Subscription'], priority: 'Medium', template: EMAIL_TEMPLATES[7].body },
-    usageCount: 6, createdAt: '2026-05-22', lastUsed: '2026-06-05', active: true,
+    usageCount: 6, createdAt: '2026-05-22', lastUsed: '2026-06-05', active: true, uneditedPct: 44,
     description: 'Confirms cancellation and offers downgrade alternative' },
   { id: 'macro-11', name: 'Overdue Invoice Reminder', mailboxId: 'billing', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Rajesh Pillai', status: 'Open', tags: ['Overdue'], priority: 'Urgent', template: null },
-    usageCount: 8, createdAt: '2026-05-28', lastUsed: '2026-06-11', active: true,
+    usageCount: 8, createdAt: '2026-05-28', lastUsed: '2026-06-11', active: true, uneditedPct: null,
     description: 'Escalates overdue accounts to collections follow-up' },
   // ── Operations
   { id: 'macro-12', name: 'Vendor Delay Alert', mailboxId: 'ops', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Deepak Joshi', status: 'Open', tags: ['Vendor-Delay', 'Urgent'], priority: 'High', template: null },
-    usageCount: 7, createdAt: '2026-05-16', lastUsed: '2026-06-10', active: true,
+    usageCount: 7, createdAt: '2026-05-16', lastUsed: '2026-06-10', active: true, uneditedPct: null,
     description: 'Flags vendor delay and routes to ops lead for escalation' },
   { id: 'macro-13', name: 'Stock Out Escalation', mailboxId: 'ops', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Ananya Bose', status: 'Pending', tags: ['Stock-Out'], priority: 'Urgent', template: null },
-    usageCount: 3, createdAt: '2026-05-30', lastUsed: '2026-06-06', active: true,
+    usageCount: 3, createdAt: '2026-05-30', lastUsed: '2026-06-06', active: true, uneditedPct: null,
     description: 'Triggers urgent restock request to warehouse team' },
   { id: 'macro-14', name: 'Returns Processing', mailboxId: 'ops', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Deepak Joshi', status: 'Pending', tags: ['Returns-Processing'], priority: 'Medium', template: null },
-    usageCount: 11, createdAt: '2026-05-19', lastUsed: '2026-06-09', active: true,
+    usageCount: 11, createdAt: '2026-05-19', lastUsed: '2026-06-09', active: true, uneditedPct: null,
     description: 'Routes to returns team for pickup coordination' },
   // ── Enterprise Success
   { id: 'macro-15', name: 'SLA Breach Response', mailboxId: 'enterprise', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Priya Sharma', status: 'Open', tags: ['SLA-Breach', 'Platinum'], priority: 'Urgent', template: EMAIL_TEMPLATES[2].body },
-    usageCount: 4, createdAt: '2026-05-13', lastUsed: '2026-06-13', active: true,
+    usageCount: 4, createdAt: '2026-05-13', lastUsed: '2026-06-13', active: true, uneditedPct: 82,
     description: 'Immediate escalation for Platinum SLA breach — 30 min response' },
   { id: 'macro-16', name: 'Enterprise Onboarding', mailboxId: 'enterprise', distribution: 'groups', distributedTo: [], distributedGroups: ['Platinum CSMs'],
     actions: { assign: 'Rohan Verma', status: 'Open', tags: ['Onboarding'], priority: 'High', template: EMAIL_TEMPLATES[8].body },
-    usageCount: 6, createdAt: '2026-05-21', lastUsed: '2026-06-08', active: true,
+    usageCount: 6, createdAt: '2026-05-21', lastUsed: '2026-06-08', active: true, uneditedPct: 55,
     description: 'Sends welcome email and schedules CSM kickoff call' },
   { id: 'macro-17', name: 'Renewal Reminder', mailboxId: 'enterprise', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Meera Nair', status: 'Open', tags: ['Renewal'], priority: 'High', template: EMAIL_TEMPLATES[9].body },
-    usageCount: 9, createdAt: '2026-05-24', lastUsed: '2026-06-12', active: true,
+    usageCount: 9, createdAt: '2026-05-24', lastUsed: '2026-06-12', active: true, uneditedPct: 37,
     description: 'Early-bird renewal offer — 15% discount this week' },
   { id: 'macro-18', name: 'Churn Risk Escalation', mailboxId: 'enterprise', distribution: 'all', distributedTo: [], distributedGroups: [],
     actions: { assign: 'Priya Sharma', status: 'Open', tags: ['Churn-Risk', 'Escalation'], priority: 'Urgent', template: null },
-    usageCount: 2, createdAt: '2026-06-01', lastUsed: '2026-06-10', active: true,
+    usageCount: 2, createdAt: '2026-06-01', lastUsed: '2026-06-10', active: true, uneditedPct: null,
     description: 'Flags at-risk accounts to CSM lead for intervention' },
+]
+
+const INITIAL_SUGGESTIONS = [
+  { id: 'sug-1', mailboxId: 'cx-care', text: 'Account escalation for VIP delay',    convRef: 'Arun Menon — Account #ZPT-00042',   submittedBy: 'Ravi Kumar',   submittedAt: '2026-06-13' },
+  { id: 'sug-2', mailboxId: 'cx-care', text: 'Wrong item received — swap + return',  convRef: 'Fatima Sheikh — Order #SC-2026-3301', submittedBy: 'Neha Patel',   submittedAt: '2026-06-12' },
+  { id: 'sug-3', mailboxId: 'cx-care', text: 'Enterprise licence enquiry follow-up', convRef: 'Nikhil Gupta — 80-seat licence',      submittedBy: 'Priya Sharma', submittedAt: '2026-06-11' },
 ]
 
 const INITIAL_CONVERSATIONS = [
@@ -498,10 +504,10 @@ const DEMO_STEPS = [
   { id: 2, title: 'Mailbox-Scoped Access', body: 'Each agent only sees mailboxes they belong to. Switch the agent in the top bar — Kiran Mehta sees Billing only, Priya Sharma sees CX Care and Enterprise. Scoping is the core multi-mailbox safety guarantee.', target: '[data-tour="agent-switcher"]', placement: 'bottom', onEnter: { mode: 'agent', convId: 'conv-1', composerOpen: false, macroPickerOpen: 'none' }, actionHint: 'Switch to a different agent', autoWhen: 'agentChanged' },
   { id: 3, title: 'Bulk Triage — Actions or Reply', body: 'Check conversations and apply a macro to all at once. If the macro includes a template, you choose: apply actions only, or apply actions and send the reply to every selected conversation in one go.', target: '[data-tour="conv-list"]', placement: 'right', onEnter: { mode: 'agent', convId: 'conv-1', composerOpen: false, macroPickerOpen: 'none' }, actionHint: 'Check one or more conversations', autoWhen: 'anyChecked' },
   { id: 4, title: 'Path B: Triage Flow', body: 'Open a conversation and click "Apply Macro ▾" in the Hiver panel. Panel actions fire immediately. If the macro has a template, the composer auto-opens pre-filled — no manual Reply click needed.', target: '[data-tour="apply-macro-btn"]', placement: 'left', onEnter: { mode: 'agent', convId: 'conv-1', composerOpen: false, macroPickerOpen: 'none' }, actionHint: 'Click "Apply Macro ▾"', autoWhen: 'macroPickerOpen=pathB' },
-  { id: 5, title: 'One Click — Five Actions', body: 'Select a macro. Assignee + Status + Tags + Priority fire simultaneously. The activity feed logs the entry point and every action taken.', target: '[data-tour="hiver-panel"]', placement: 'left', onEnter: null, actionHint: 'Select a macro', autoWhen: 'tagsChanged' },
+  { id: 5, title: 'One Click — Five Actions', body: 'Select a macro. Assignee + Status + Tags + Priority fire simultaneously. The activity feed logs the entry point and every action taken. Changed your mind? Hit Undo in the toast — you have 10 seconds to revert every field the macro touched.', target: '[data-tour="hiver-panel"]', placement: 'left', onEnter: null, actionHint: 'Select a macro', autoWhen: 'tagsChanged' },
   { id: 6, title: 'Path A: Reply Flow', body: 'Click Reply to open the composer. Pick a macro from the ⚡ toolbar button — it pre-fills the template and holds all panel actions until Send. Actions only fire when the reply goes out.', target: '[data-tour="reply-btn"]', placement: 'top', onEnter: { composerOpen: false }, actionHint: 'Click Reply', autoWhen: 'composerOpen' },
   { id: 7, title: 'Admin Creates, Agent Applies', body: 'Admins author and distribute macros. Agents only apply them. Switch to Admin View to see the other side of the loop.', target: '[data-tour="admin-toggle"]', placement: 'bottom', onEnter: { mode: 'agent', composerOpen: false }, actionHint: 'Click "Admin View"', autoWhen: 'mode=admin' },
-  { id: 8, title: 'The Closed Loop', body: 'Admin sees all 5 mailboxes — each with its own macro library. Use the Inbox toggle to browse live conversations, or Settings to create and distribute macros. Changes appear in the agent picker instantly.', target: '[data-tour="macro-table"]', placement: 'top', onEnter: { mode: 'admin', adminView: 'settings', adminTab: 'macros' } },
+  { id: 8, title: 'The Closed Loop', body: 'Admin sees all 5 mailboxes — each with its own macro library. Unedited % flags templates agents send without editing — high rates signal templates that need more personalisation prompts. The Agent Suggestions section (🔴 New) collects macro ideas from your team; convert one to a macro in a single click.', target: '[data-tour="macro-table"]', placement: 'top', onEnter: { mode: 'admin', adminView: 'settings', adminTab: 'macros' } },
 ]
 
 // ── UTILITIES ─────────────────────────────────────────────────────────────────
@@ -671,6 +677,12 @@ function ToastContainer({ toasts, dismiss }) {
           borderLeft: `4px solid ${t.type === 'warning' ? C.amber : '#34A853'}`
         }}>
           <span style={{ flex: 1 }}>{t.message}</span>
+          {t.action && (
+            <button onClick={() => { t.action.onClick(); dismiss(t.id) }}
+              style={{ background: 'none', border: '1px solid rgba(255,255,255,0.5)', color: '#fff', borderRadius: 4, padding: '2px 8px', cursor: 'pointer', fontSize: 12, fontWeight: 600, flexShrink: 0 }}>
+              {t.action.label}
+            </button>
+          )}
           <span onClick={() => dismiss(t.id)} style={{ cursor: 'pointer', opacity: 0.6, fontSize: 14 }}>✕</span>
         </div>
       ))}
@@ -690,6 +702,39 @@ function ConfirmModal({ modal, onConfirm, onCancel }) {
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
           <Btn variant="muted" onClick={onCancel}>Cancel</Btn>
           <Btn onClick={onConfirm}>Continue & Apply</Btn>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ── SUGGEST MODAL ─────────────────────────────────────────────────────────────
+
+function SuggestModal({ context, onSubmit, onClose }) {
+  const [desc, setDesc] = useState(context.query)
+  const [convRef, setConvRef] = useState(context.convRef || '')
+  return (
+    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9998 }}>
+      <div style={{ backgroundColor: '#fff', borderRadius: 8, padding: 24, width: 420, maxWidth: '95vw', boxShadow: '0 8px 32px rgba(0,0,0,0.2)' }}>
+        <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 4, color: '#1A1A3E' }}>💡 Suggest a macro</div>
+        <div style={{ fontSize: 12, color: '#888', marginBottom: 18 }}>Your suggestion will be reviewed by the admin. They can convert it into a macro with one click.</div>
+        <div style={{ marginBottom: 14 }}>
+          <label style={{ fontSize: 12, fontWeight: 600, color: '#555', display: 'block', marginBottom: 4 }}>Description</label>
+          <textarea value={desc} onChange={e => setDesc(e.target.value)} rows={3}
+            style={{ width: '100%', border: '1px solid #E0E0E0', borderRadius: 4, padding: '8px 10px', fontSize: 13, resize: 'vertical', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }}
+            placeholder="e.g. Account escalation for VIP delay" />
+        </div>
+        <div style={{ marginBottom: 20 }}>
+          <label style={{ fontSize: 12, fontWeight: 600, color: '#555', display: 'block', marginBottom: 4 }}>Conversation reference</label>
+          <input value={convRef} onChange={e => setConvRef(e.target.value)}
+            style={{ width: '100%', border: '1px solid #E0E0E0', borderRadius: 4, padding: '8px 10px', fontSize: 13, outline: 'none', boxSizing: 'border-box' }} />
+        </div>
+        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: '#888', padding: '8px 12px' }}>Cancel</button>
+          <button onClick={() => onSubmit({ desc: desc.trim() || context.query, convRef })} disabled={!desc.trim()}
+            style={{ padding: '8px 18px', border: 'none', borderRadius: 4, backgroundColor: desc.trim() ? '#F9AB00' : '#ccc', color: '#fff', cursor: desc.trim() ? 'pointer' : 'not-allowed', fontSize: 13, fontWeight: 600 }}>
+            Send suggestion
+          </button>
         </div>
       </div>
     </div>
@@ -780,7 +825,7 @@ function DemoTooltip({ step, totalSteps, onNext, onSkip, autoSignal }) {
 
 // ── MACRO PICKER (Path A) ─────────────────────────────────────────────────────
 
-function MacroPicker({ macros, mailboxId, onSelect, onClose }) {
+function MacroPicker({ macros, mailboxId, onSelect, onClose, onSuggest }) {
   const [query, setQuery] = useState('')
   const ref = useRef(null)
   const inputRef = useRef(null)
@@ -813,7 +858,16 @@ function MacroPicker({ macros, mailboxId, onSelect, onClose }) {
         {filtered.length === 0 ? (
           <div style={{ padding: '28px 16px', textAlign: 'center', color: '#888', fontSize: 13 }}>
             <div style={{ fontSize: 28, marginBottom: 8 }}>⚡</div>
-            {query ? 'No macros match your search. Ask your admin to create one.' : 'No macros available for this mailbox.'}
+            {query ? (
+              <>
+                <div>No macros match your search.</div>
+                {onSuggest && (
+                  <button onClick={() => onSuggest(query)} style={{ marginTop: 10, background: 'none', border: 'none', cursor: 'pointer', color: '#1967D2', fontSize: 12, textDecoration: 'underline', padding: 0 }}>
+                    Suggest "{query}" as a macro →
+                  </button>
+                )}
+              </>
+            ) : 'No macros available for this mailbox.'}
           </div>
         ) : filtered.map(macro => <MacroPickerRow key={macro.id} macro={macro} onSelect={onSelect} />)}
       </div>
@@ -839,7 +893,7 @@ function MacroPickerRow({ macro, onSelect }) {
 
 // ── PANEL MACRO PICKER (Path B) ───────────────────────────────────────────────
 
-function PanelMacroPicker({ macros, mailboxId, onSelect, onClose }) {
+function PanelMacroPicker({ macros, mailboxId, onSelect, onClose, onSuggest }) {
   const [query, setQuery] = useState('')
   const ref = useRef(null)
   const inputRef = useRef(null)
@@ -872,7 +926,16 @@ function PanelMacroPicker({ macros, mailboxId, onSelect, onClose }) {
         {filtered.length === 0 ? (
           <div style={{ padding: '28px 16px', textAlign: 'center', color: '#888', fontSize: 13 }}>
             <div style={{ fontSize: 28, marginBottom: 8 }}>⚡</div>
-            {query ? 'No macros match your search. Ask your admin to create one.' : 'No macros available for this mailbox.'}
+            {query ? (
+              <>
+                <div>No macros match your search.</div>
+                {onSuggest && (
+                  <button onClick={() => onSuggest(query)} style={{ marginTop: 10, background: 'none', border: 'none', cursor: 'pointer', color: '#1967D2', fontSize: 12, textDecoration: 'underline', padding: 0 }}>
+                    Suggest "{query}" as a macro →
+                  </button>
+                )}
+              </>
+            ) : 'No macros available for this mailbox.'}
           </div>
         ) : filtered.map(macro => <MacroPickerRow key={macro.id} macro={macro} onSelect={onSelect} />)}
       </div>
@@ -943,13 +1006,13 @@ function ActionRow({ enabled, onToggle, label, children }) {
   )
 }
 
-function MacroModal({ mailboxId, mailboxes, onSave, onClose, editMacro }) {
+function MacroModal({ mailboxId, mailboxes, onSave, onClose, editMacro, prefillName }) {
   const isEdit = !!editMacro
   const mailbox = mailboxes.find(m => m.id === mailboxId)
   const availableTags = mailbox?.tags || []
   const agents = MAILBOX_AGENTS[mailboxId] || ['None']
 
-  const [name, setName] = useState(editMacro?.name || '')
+  const [name, setName] = useState(editMacro?.name || prefillName || '')
   const [act, setAct] = useState(() => {
     const a = editMacro?.actions
     const existingTplId = a?.template
@@ -1003,6 +1066,7 @@ function MacroModal({ mailboxId, mailboxes, onSave, onClose, editMacro }) {
       active: editMacro?.active !== false ? true : editMacro.active,
       description: editMacro?.description || '',
       distributedGroups: distGroups,
+      uneditedPct: editMacro?.uneditedPct ?? null,
     })
   }
 
@@ -1341,6 +1405,11 @@ export default function App() {
   const [bulkTemplateModal, setBulkTemplateModal] = useState(null)
   const [seenHints, setSeenHints] = useState(new Set())
   const dismissHint = (id) => setSeenHints(p => new Set([...p, id]))
+  const [suggestions, setSuggestions] = useState(INITIAL_SUGGESTIONS)
+  const [suggestModal, setSuggestModal] = useState(null)
+  const [createPrefill, setCreatePrefill] = useState('')
+  const [hasNewSuggestions, setHasNewSuggestions] = useState(true)
+  const [demoBtnPulsing, setDemoBtnPulsing] = useState(true)
 
   const currentAgent = AGENT_PERSONAS.find(a => a.id === currentAgentId) || AGENT_PERSONAS[0]
   const agentMailboxIds = currentAgent.mailboxes
@@ -1352,13 +1421,42 @@ export default function App() {
   const adminSelectedConv = conversations.find(c => c.id === adminConvId)
 
   useEffect(() => { setPanelTab('inbox') }, [selectedConvId])
+  useEffect(() => {
+    const t = setTimeout(() => setDemoBtnPulsing(false), 8000)
+    return () => clearTimeout(t)
+  }, [])
 
-  function addToast(message, type = 'success') {
+  function addToast(message, type = 'success', action = null) {
     const id = uid()
-    setToasts(p => [...p, { id, message, type }])
-    setTimeout(() => setToasts(p => p.filter(t => t.id !== id)), 3500)
+    setToasts(p => [...p, { id, message, type, action }])
+    setTimeout(() => setToasts(p => p.filter(t => t.id !== id)), action ? 10000 : 3500)
   }
   function dismissToast(id) { setToasts(p => p.filter(t => t.id !== id)) }
+
+  function undoMacro({ macroName, convSnapshots, path }) {
+    setConversations(prev => prev.map(c => {
+      const snap = convSnapshots[c.id]
+      if (!snap) return c
+      return {
+        ...c,
+        assign: snap.assign,
+        status: snap.status,
+        priority: snap.priority,
+        tags: snap.tags,
+        activityLog: [...c.activityLog, {
+          icon: '↩',
+          action: `Macro undone: ${macroName} by ${currentAgent.name}`,
+          time: timeNow(), agent: currentAgent.name
+        }]
+      }
+    }))
+    addToast(
+      path === 'pathA' || path === 'bulk-with-reply'
+        ? `↩ Macro undone: ${macroName} · Reply already sent — cannot be recalled`
+        : `↩ Macro undone: ${macroName}`,
+      'warning'
+    )
+  }
 
   function addAdminLog(entry) { setAdminLog(p => [entry, ...p].slice(0, 50)) }
 
@@ -1383,6 +1481,12 @@ export default function App() {
   function applyMacroImmediate(macroId, macroName, mutations, skippedTags, path) {
     const { tagsToAdd, newAssign, newStatus, newPriority } = mutations
     const changed = []
+
+    // Snapshot pre-apply state for Undo
+    const preConv = conversations.find(c => c.id === selectedConvId)
+    const undoData = preConv
+      ? { macroName, path, convSnapshots: { [selectedConvId]: { assign: preConv.assign, status: preConv.status, priority: preConv.priority, tags: [...preConv.tags] } } }
+      : null
 
     setConversations(prev => prev.map(c => {
       if (c.id !== selectedConvId) return c
@@ -1412,9 +1516,13 @@ export default function App() {
     }
 
     if (skippedTags.length > 0) {
-      addToast(`Macro applied with ${skippedTags.length} skipped action — tag no longer exists.`, 'warning')
+      addToast(`Macro applied with ${skippedTags.length} skipped action — tag no longer exists.`, 'warning', undoData ? { label: 'Undo', onClick: () => undoMacro(undoData) } : null)
     } else {
-      addToast(`✓ Macro applied: ${macroName}`)
+      addToast(
+        `✓ Macro applied: ${macroName}`,
+        'success',
+        undoData ? { label: 'Undo', onClick: () => undoMacro(undoData) } : null
+      )
     }
 
     triggerFlash(changed)
@@ -1531,6 +1639,14 @@ export default function App() {
     const skippedTags = (macro.actions.tags || []).filter(t => !allMbTags.includes(t))
     // Count before setState — updater runs async so incrementing inside it races with addToast
     const appliedCount = conversations.filter(c => targetIds.has(c.id)).length
+
+    // Snapshot pre-apply state for Undo
+    const convSnapshots = {}
+    conversations.forEach(c => {
+      if (targetIds.has(c.id)) convSnapshots[c.id] = { assign: c.assign, status: c.status, priority: c.priority, tags: [...c.tags] }
+    })
+    const undoData = { macroName: macro.name, path: withTemplate ? 'bulk-with-reply' : 'bulk', convSnapshots }
+
     const logEntry = () => ({
       icon: skippedTags.length ? '⚠' : '⚡',
       action: `Macro '${macro.name}' via Bulk Triage: ${[
@@ -1567,13 +1683,21 @@ export default function App() {
           }]
         }
       }))
-      addToast(skippedTags.length
-        ? `⚡ Macro applied & reply sent to ${appliedCount} conversation${appliedCount !== 1 ? 's' : ''} · ${skippedTags.length} tag(s) skipped`
-        : `⚡ Macro applied & reply sent to ${appliedCount} conversation${appliedCount !== 1 ? 's' : ''}`)
+      addToast(
+        skippedTags.length
+          ? `⚡ Macro applied & reply sent to ${appliedCount} conversation${appliedCount !== 1 ? 's' : ''} · ${skippedTags.length} tag(s) skipped`
+          : `⚡ Macro applied & reply sent to ${appliedCount} conversation${appliedCount !== 1 ? 's' : ''}`,
+        'success',
+        { label: 'Undo', onClick: () => undoMacro(undoData) }
+      )
     } else {
-      addToast(skippedTags.length
-        ? `⚡ Macro applied to ${appliedCount} conversation${appliedCount !== 1 ? 's' : ''} · ${skippedTags.length} tag(s) skipped`
-        : `⚡ Macro applied to ${appliedCount} conversation${appliedCount !== 1 ? 's' : ''}`)
+      addToast(
+        skippedTags.length
+          ? `⚡ Macro applied to ${appliedCount} conversation${appliedCount !== 1 ? 's' : ''} · ${skippedTags.length} tag(s) skipped`
+          : `⚡ Macro applied to ${appliedCount} conversation${appliedCount !== 1 ? 's' : ''}`,
+        'success',
+        { label: 'Undo', onClick: () => undoMacro(undoData) }
+      )
     }
   }
 
@@ -1725,6 +1849,8 @@ export default function App() {
         @keyframes badgeIn    { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
         @keyframes rowSlideIn { from { opacity:0; transform:translateX(-16px); } to { opacity:1; transform:translateX(0); } }
         @keyframes rowFlashAmber { 0%,100% { background:transparent } 45% { background:#FFF8E1 } }
+        @keyframes demoPulse { 0%,100% { box-shadow:0 2px 8px rgba(26,115,232,0.35); } 50% { box-shadow:0 0 0 7px rgba(26,115,232,0.18),0 2px 8px rgba(26,115,232,0.35); } }
+        .demo-btn-pulse { animation: demoPulse 1.4s ease-in-out infinite; }
         .picker-anim  { animation: pickerIn 0.2s ease; }
         .tag-pop      { animation: tagPop 0.35s cubic-bezier(0.175,0.885,0.32,1.275); }
         .field-flash  { animation: fieldFlash 1.2s ease-out forwards; }
@@ -1762,7 +1888,7 @@ export default function App() {
           🔍  Search mail
         </div>
         <div style={{ flex: 1 }} />
-        <button onClick={() => advanceDemoStep(1)} style={{ background: 'linear-gradient(135deg,#1A73E8,#6C63FF)', color: 'white', border: 'none', borderRadius: 20, padding: '6px 16px', fontSize: 13, fontWeight: 600, cursor: 'pointer', boxShadow: '0 2px 8px rgba(26,115,232,0.35)', flexShrink: 0 }}>
+        <button onClick={() => { setDemoBtnPulsing(false); advanceDemoStep(1) }} className={demoBtnPulsing ? 'demo-btn-pulse' : undefined} style={{ background: 'linear-gradient(135deg,#1A73E8,#6C63FF)', color: 'white', border: 'none', borderRadius: 20, padding: '6px 16px', fontSize: 13, fontWeight: 600, cursor: 'pointer', ...(demoBtnPulsing ? {} : { boxShadow: '0 2px 8px rgba(26,115,232,0.35)' }), flexShrink: 0 }}>
           ▶ Demo Mode
         </button>
         <div data-tour="admin-toggle" style={{ display: 'flex', border: `1px solid ${C.border}`, borderRadius: 6, overflow: 'hidden', flexShrink: 0 }}>
@@ -1959,7 +2085,8 @@ export default function App() {
                       <div style={{ position: 'relative' }}>
                         {macroPickerOpen === 'pathA' && (
                           <MacroPicker macros={macros} mailboxId={selectedMailboxId}
-                            onSelect={id => applyMacro(id, 'pathA')} onClose={() => setMacroPickerOpen('none')} />
+                            onSelect={id => applyMacro(id, 'pathA')} onClose={() => setMacroPickerOpen('none')}
+                            onSuggest={(q) => { setMacroPickerOpen('none'); setSuggestModal({ query: q, convRef: `${selectedConv?.from} — ${(selectedConv?.subject || '').slice(0, 50)}`, mailboxId: selectedMailboxId }) }} />
                         )}
                         {pendingMacro && (
                           <div className="badge-anim" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, backgroundColor: C.tagBg, color: C.tagText, borderRadius: 4, padding: '4px 10px', fontSize: 12, fontWeight: 600, marginBottom: 8, border: `1px solid ${C.tagText}40` }}>
@@ -2036,7 +2163,8 @@ export default function App() {
                     {macroPickerOpen === 'pathB' && (
                       <div data-tour="panel-macro-picker">
                         <PanelMacroPicker macros={macros} mailboxId={selectedMailboxId}
-                          onSelect={id => applyMacro(id, 'pathB')} onClose={() => setMacroPickerOpen('none')} />
+                          onSelect={id => applyMacro(id, 'pathB')} onClose={() => setMacroPickerOpen('none')}
+                          onSuggest={(q) => { setMacroPickerOpen('none'); setSuggestModal({ query: q, convRef: `${selectedConv?.from} — ${(selectedConv?.subject || '').slice(0, 50)}`, mailboxId: selectedMailboxId }) }} />
                       </div>
                     )}
                   </div>
@@ -2227,10 +2355,16 @@ export default function App() {
             <div style={{ display: 'flex', borderBottom: `1px solid ${C.border}`, backgroundColor: C.white, overflowX: 'auto', flexShrink: 0 }}>
               {['Participants','Auto Assignment','Custom Fields','AI','Automations','Tags','Macros','Auto Responder','CSAT'].map(tab => {
                 const isActive = (tab === 'Macros' && adminTab === 'macros') || (tab === 'Tags' && adminTab === 'tags')
+                const adminMbSuggestions = suggestions.filter(s => s.mailboxId === adminMailboxId)
                 return (
-                  <button key={tab} onClick={() => { if (tab === 'Macros') setAdminTab('macros'); else if (tab === 'Tags') setAdminTab('tags') }}
+                  <button key={tab} onClick={() => { if (tab === 'Macros') { setAdminTab('macros'); setHasNewSuggestions(false) } else if (tab === 'Tags') setAdminTab('tags') }}
                     style={{ padding: '12px 18px', border: 'none', cursor: 'pointer', borderBottom: `2px solid ${isActive ? C.hiver : 'transparent'}`, backgroundColor: 'transparent', fontSize: 13, fontWeight: isActive ? 600 : 400, color: isActive ? C.hiver : '#666', whiteSpace: 'nowrap', flexShrink: 0 }}>
-                    {tab}
+                    {tab === 'Macros' && hasNewSuggestions && adminMbSuggestions.length > 0
+                      ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                          Macros
+                          <span style={{ background: '#EF4444', color: '#fff', fontSize: 9, fontWeight: 700, padding: '1px 5px', borderRadius: 10, lineHeight: 1.6 }}>New</span>
+                        </span>
+                      : tab}
                   </button>
                 )
               })}
@@ -2327,7 +2461,7 @@ export default function App() {
                     <table data-tour="macro-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                       <thead>
                         <tr style={{ backgroundColor: '#FAFBFF' }}>
-                          {['Name','Actions','Distribution','Status','Last used',''].map(h => (
+                          {['Name','Actions','Distribution','Status','Last used','Unedited %',''].map(h => (
                             <th key={h} style={{ padding: '10px 14px', textAlign: 'left', fontSize: 11, fontWeight: 700, color: '#aaa', letterSpacing: 0.8, textTransform: 'uppercase', borderBottom: `1px solid ${C.border}` }}>{h}</th>
                           ))}
                         </tr>
@@ -2373,6 +2507,17 @@ export default function App() {
                               <td style={{ padding: '13px 14px', fontSize: 12, color: '#aaa' }}>
                                 {macro.lastUsed ? macro.lastUsed : <span style={{ color: '#ddd' }}>Never</span>}
                               </td>
+                              <td style={{ padding: '13px 14px', fontSize: 12 }}>
+                                {macro.uneditedPct == null
+                                  ? <span style={{ color: '#ddd' }}>—</span>
+                                  : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                                      <span style={{ color: macro.uneditedPct > 50 ? '#B45309' : '#555', fontWeight: macro.uneditedPct > 50 ? 600 : 400 }}>{macro.uneditedPct}%</span>
+                                      {macro.uneditedPct > 50 && (
+                                        <span title="High unedited rate — consider adding personalization prompts to this template." style={{ cursor: 'help', fontSize: 13 }}>⚠️</span>
+                                      )}
+                                    </span>
+                                }
+                              </td>
                               <td style={{ padding: '13px 14px', position: 'relative' }}>
                                 <button onClick={() => setDotMenu(p => p === macro.id ? null : macro.id)}
                                   style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 18, color: '#aaa', padding: '0 4px' }}>⋮</button>
@@ -2398,6 +2543,33 @@ export default function App() {
                       <div style={{ padding: 40, textAlign: 'center', color: '#aaa', fontSize: 13 }}>No macros yet. Create your first macro to save your agents time.</div>
                     )}
                   </div>
+
+                  {(() => {
+                    const adminMbSuggestions = suggestions.filter(s => s.mailboxId === adminMailboxId)
+                    return adminMbSuggestions.length > 0 ? (
+                      <div style={{ marginTop: 24, backgroundColor: C.white, borderRadius: 8, border: `1px solid ${C.border}`, padding: '16px 20px', boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
+                          <span style={{ fontWeight: 700, fontSize: 11, color: '#aaa', letterSpacing: 0.8, textTransform: 'uppercase' }}>Agent Suggestions</span>
+                          <span style={{ background: '#EF4444', color: '#fff', fontSize: 9, fontWeight: 700, padding: '1px 6px', borderRadius: 10, lineHeight: 1.6 }}>{adminMbSuggestions.length} new</span>
+                        </div>
+                        {adminMbSuggestions.map((s, i) => (
+                          <div key={s.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '9px 0', borderBottom: i < adminMbSuggestions.length - 1 ? `1px solid #F5F5F5` : 'none', flexWrap: 'wrap' }}>
+                            <span style={{ fontSize: 15, flexShrink: 0 }}>💡</span>
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <div style={{ fontSize: 13, fontWeight: 600, color: C.navy }}>{s.text}</div>
+                              <div style={{ fontSize: 11, color: '#aaa', marginTop: 2 }}>{s.convRef} · {s.submittedBy} · {s.submittedAt}</div>
+                            </div>
+                            <button onClick={() => { setCreatePrefill(s.text); setSuggestions(p => p.filter(x => x.id !== s.id)); setShowCreateModal(true) }}
+                              style={{ padding: '5px 12px', border: `1px solid ${C.hiver}`, borderRadius: 4, background: 'none', color: C.hiver, cursor: 'pointer', fontSize: 12, fontWeight: 600, flexShrink: 0 }}>
+                              Convert to macro ▶
+                            </button>
+                            <button onClick={() => setSuggestions(p => p.filter(x => x.id !== s.id))}
+                              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#aaa', fontSize: 14, padding: '2px 4px', flexShrink: 0 }} title="Dismiss">✕</button>
+                          </div>
+                        ))}
+                      </div>
+                    ) : null
+                  })()}
 
                   {adminLog.length > 0 && (
                     <div style={{ marginTop: 24, backgroundColor: C.white, borderRadius: 8, border: `1px solid ${C.border}`, padding: '16px 20px', boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }}>
@@ -2452,8 +2624,21 @@ export default function App() {
           mailboxId={adminMailboxId}
           mailboxes={mailboxes}
           onSave={saveMacro}
-          onClose={() => { setShowCreateModal(false); setEditMacro(null) }}
+          onClose={() => { setShowCreateModal(false); setEditMacro(null); setCreatePrefill('') }}
           editMacro={editMacro || null}
+          prefillName={createPrefill}
+        />
+      )}
+      {suggestModal && (
+        <SuggestModal
+          context={suggestModal}
+          onSubmit={({ desc, convRef }) => {
+            setSuggestions(p => [...p, { id: `sug-${Date.now()}`, mailboxId: suggestModal.mailboxId, text: desc, convRef, submittedBy: currentAgent.name, submittedAt: today() }])
+            setHasNewSuggestions(true)
+            addToast('Suggestion sent to admins.')
+            setSuggestModal(null)
+          }}
+          onClose={() => setSuggestModal(null)}
         />
       )}
       {cloneTarget && (
