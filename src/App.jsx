@@ -945,17 +945,25 @@ function PanelMacroPicker({ macros, mailboxId, onSelect, onClose, onSuggest }) {
 
 // ── BULK MACRO PICKER ─────────────────────────────────────────────────────────
 
-function BulkMacroPicker({ macros, mailboxId, onSelect, onClose }) {
+function BulkMacroPicker({ macros, mailboxId, onSelect, onClose, anchorRef }) {
   const [query, setQuery] = useState('')
   const ref = useRef(null)
   const inputRef = useRef(null)
+  const [pos, setPos] = useState({ top: 0, left: 0 })
 
   useEffect(() => {
+    if (anchorRef?.current) {
+      const rect = anchorRef.current.getBoundingClientRect()
+      setPos({ top: rect.bottom + 4, left: rect.left })
+    }
     inputRef.current?.focus()
-    function handleClick(e) { if (ref.current && !ref.current.contains(e.target)) onClose() }
+    function handleClick(e) {
+      if (ref.current && !ref.current.contains(e.target) &&
+          anchorRef?.current && !anchorRef.current.contains(e.target)) onClose()
+    }
     document.addEventListener('mousedown', handleClick)
     return () => document.removeEventListener('mousedown', handleClick)
-  }, [onClose])
+  }, [onClose, anchorRef])
 
   const filtered = macros
     .filter(m => m.mailboxId === mailboxId && m.active !== false)
@@ -964,10 +972,10 @@ function BulkMacroPicker({ macros, mailboxId, onSelect, onClose }) {
 
   return (
     <div ref={ref} className="picker-anim" style={{
-      position: 'absolute', top: '100%', left: 0, width: 340, zIndex: 600,
+      position: 'fixed', top: pos.top, left: pos.left, width: 320, zIndex: 9000,
       backgroundColor: '#fff', border: '1px solid #E0E0E0',
       borderRadius: 8, boxShadow: '0 4px 24px rgba(0,0,0,0.14)',
-      marginTop: 4, overflow: 'hidden'
+      overflow: 'hidden'
     }}>
       <div style={{ padding: '9px 12px', borderBottom: '1px solid #f0f0f0', background: '#FAFBFF' }}>
         <input ref={inputRef} value={query} onChange={e => setQuery(e.target.value)}
@@ -1389,6 +1397,7 @@ export default function App() {
   const [confirmModal, setConfirmModal] = useState(null)
   const [pendingMacro, setPendingMacro] = useState(null)
   const [macroPickerOpen, setMacroPickerOpen] = useState('none')
+  const bulkBtnRef = useRef(null)
   const [draftContent, setDraftContent] = useState('')
   const [composerOpen, setComposerOpen] = useState(false)
   const [flashFields, setFlashFields] = useState([])
@@ -1996,7 +2005,7 @@ export default function App() {
                 <div style={{ padding: '8px 14px', background: C.hiverLight, borderBottom: `1px solid ${C.hiver}40`, display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0, position: 'relative', zIndex: 20 }}>
                   <input type="checkbox" checked onChange={checkAll} style={{ width: 14, height: 14, cursor: 'pointer', accentColor: C.hiver }} onClick={e => e.stopPropagation()} />
                   <span style={{ fontSize: 12, fontWeight: 700, color: '#B45309', flex: 1 }}>{checkedConvIds.size} selected</span>
-                  <div style={{ position: 'relative' }}>
+                  <div ref={bulkBtnRef} style={{ position: 'relative' }}>
                     {!seenHints.has('bulk-template') && demoStep === null && (
                       <HintBubble text="Macros with templates will ask: actions only, or send reply to all?" onDismiss={() => dismissHint('bulk-template')}
                         style={{ bottom: '110%', left: 0, marginBottom: 6, width: 210 }} />
@@ -2007,7 +2016,7 @@ export default function App() {
                     </button>
                     {macroPickerOpen === 'bulk' && (
                       <BulkMacroPicker macros={macros} mailboxId={selectedMailboxId}
-                        onSelect={applyMacroBulk} onClose={() => setMacroPickerOpen('none')} />
+                        onSelect={applyMacroBulk} onClose={() => setMacroPickerOpen('none')} anchorRef={bulkBtnRef} />
                     )}
                   </div>
                   <button onClick={() => setCheckedConvIds(new Set())}
