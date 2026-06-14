@@ -1516,7 +1516,7 @@ export default function App() {
     }
 
     if (skippedTags.length > 0) {
-      addToast(`Macro applied with ${skippedTags.length} skipped action — tag no longer exists.`, 'warning')
+      addToast(`Macro applied with ${skippedTags.length} skipped action — tag no longer exists.`, 'warning', undoData ? { label: 'Undo', onClick: () => undoMacro(undoData) } : null)
     } else {
       addToast(
         `✓ Macro applied: ${macroName}`,
@@ -1888,7 +1888,7 @@ export default function App() {
           🔍  Search mail
         </div>
         <div style={{ flex: 1 }} />
-        <button onClick={() => { setDemoBtnPulsing(false); advanceDemoStep(1) }} className={demoBtnPulsing ? 'demo-btn-pulse' : undefined} style={{ background: 'linear-gradient(135deg,#1A73E8,#6C63FF)', color: 'white', border: 'none', borderRadius: 20, padding: '6px 16px', fontSize: 13, fontWeight: 600, cursor: 'pointer', boxShadow: '0 2px 8px rgba(26,115,232,0.35)', flexShrink: 0 }}>
+        <button onClick={() => { setDemoBtnPulsing(false); advanceDemoStep(1) }} className={demoBtnPulsing ? 'demo-btn-pulse' : undefined} style={{ background: 'linear-gradient(135deg,#1A73E8,#6C63FF)', color: 'white', border: 'none', borderRadius: 20, padding: '6px 16px', fontSize: 13, fontWeight: 600, cursor: 'pointer', ...(demoBtnPulsing ? {} : { boxShadow: '0 2px 8px rgba(26,115,232,0.35)' }), flexShrink: 0 }}>
           ▶ Demo Mode
         </button>
         <div data-tour="admin-toggle" style={{ display: 'flex', border: `1px solid ${C.border}`, borderRadius: 6, overflow: 'hidden', flexShrink: 0 }}>
