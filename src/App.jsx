@@ -684,7 +684,7 @@ function ConfirmModal({ modal, onConfirm, onCancel }) {
   if (!modal?.show) return null
   return (
     <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9998 }}>
-      <div style={{ backgroundColor: C.white, borderRadius: 8, padding: 24, width: 400, boxShadow: '0 8px 32px rgba(0,0,0,0.2)' }}>
+      <div style={{ backgroundColor: C.white, borderRadius: 8, padding: 24, width: 400, maxWidth: '95vw', boxShadow: '0 8px 32px rgba(0,0,0,0.2)' }}>
         <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 8, color: C.navy }}>{modal.title}</div>
         <div style={{ color: '#555', fontSize: 14, lineHeight: 1.6, marginBottom: 20 }}>{modal.message}</div>
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
@@ -1008,7 +1008,7 @@ function MacroModal({ mailboxId, mailboxes, onSave, onClose, editMacro }) {
 
   return (
     <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9997 }}>
-      <div style={{ backgroundColor: C.white, borderRadius: 8, width: 580, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 8px 32px rgba(0,0,0,0.2)' }}>
+      <div style={{ backgroundColor: C.white, borderRadius: 8, width: 580, maxWidth: '95vw', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 8px 32px rgba(0,0,0,0.2)' }}>
         <div style={{ backgroundColor: C.navy, color: '#fff', padding: '14px 20px', borderRadius: '8px 8px 0 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, zIndex: 1 }}>
           <span style={{ fontWeight: 700, fontSize: 15 }}>{isEdit ? 'Edit Macro' : 'Create Macro'} — {mailbox?.name}</span>
           <button onClick={onClose} style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', fontSize: 20, lineHeight: 1 }}>✕</button>
@@ -1153,7 +1153,7 @@ function CloneTargetModal({ macro, mailboxes, currentMailboxId, onSelect, onClos
   const targets = mailboxes.filter(m => m.id !== currentMailboxId)
   return (
     <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9998 }}>
-      <div style={{ backgroundColor: C.white, borderRadius: 8, padding: 24, width: 420, boxShadow: '0 8px 32px rgba(0,0,0,0.2)' }}>
+      <div style={{ backgroundColor: C.white, borderRadius: 8, padding: 24, width: 420, maxWidth: '95vw', boxShadow: '0 8px 32px rgba(0,0,0,0.2)' }}>
         <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 6, color: C.navy }}>Clone "{macro?.name}"</div>
         <div style={{ fontSize: 13, color: '#666', marginBottom: 16 }}>Select the destination mailbox. Missing tags and agents will be flagged before confirming.</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 20 }}>
@@ -1198,7 +1198,7 @@ function CloneWarningModal({ warning, mailboxes, onConfirm, onClose }) {
 
   return (
     <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9998 }}>
-      <div style={{ backgroundColor: C.white, borderRadius: 8, padding: 24, width: 520, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 8px 32px rgba(0,0,0,0.2)' }}>
+      <div style={{ backgroundColor: C.white, borderRadius: 8, padding: 24, width: 520, maxWidth: '95vw', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 8px 32px rgba(0,0,0,0.2)' }}>
         <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 6, color: C.navy }}>Clone to {targetMb?.name}</div>
         <div style={{ fontSize: 12, color: '#888', marginBottom: 16 }}>Source: {sourceMb?.name}</div>
 
@@ -1285,7 +1285,7 @@ function DeactivateModal({ macro, onConfirm, onClose }) {
   if (!macro) return null
   return (
     <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9998 }}>
-      <div style={{ backgroundColor: C.white, borderRadius: 8, padding: 24, width: 400, boxShadow: '0 8px 32px rgba(0,0,0,0.2)' }}>
+      <div style={{ backgroundColor: C.white, borderRadius: 8, padding: 24, width: 400, maxWidth: '95vw', boxShadow: '0 8px 32px rgba(0,0,0,0.2)' }}>
         <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 8, color: C.navy }}>Deactivate "{macro.name}"?</div>
         <div style={{ color: '#555', fontSize: 14, lineHeight: 1.6, marginBottom: 20 }}>
           Agents will no longer see this macro in the picker. It stays in the admin list and can be reactivated at any time.
@@ -2208,7 +2208,7 @@ export default function App() {
               <div style={{ position: 'relative' }}>
                 {!seenHints.has('admin-mailbox') && demoStep === null && (
                   <HintBubble text="Switch mailboxes — each has its own macro library and inbox" onDismiss={() => dismissHint('admin-mailbox')}
-                    style={{ top: '110%', left: 0, marginTop: 6, whiteSpace: 'nowrap' }} />
+                    style={{ top: '110%', left: 0, marginTop: 6, maxWidth: 220 }} />
                 )}
                 <select value={adminMailboxId} onChange={e => { setAdminMailboxId(e.target.value); setAdminConvId(null); dismissHint('admin-mailbox') }}
                   style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.3)', borderRadius: 4, color: '#fff', padding: '4px 10px', fontSize: 13, cursor: 'pointer' }}>
@@ -2323,7 +2323,7 @@ export default function App() {
                     </span>
                   </div>
 
-                  <div style={{ backgroundColor: C.white, borderRadius: 8, border: `1px solid ${C.border}`, overflow: 'hidden', boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }}>
+                  <div style={{ backgroundColor: C.white, borderRadius: 8, border: `1px solid ${C.border}`, overflow: 'visible', boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }}>
                     <table data-tour="macro-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                       <thead>
                         <tr style={{ backgroundColor: '#FAFBFF' }}>
@@ -2418,7 +2418,7 @@ export default function App() {
 
               {adminTab === 'tags' && (
                 <>
-                  <div style={{ fontWeight: 700, fontSize: 17, color: C.navy, marginBottom: 6 }}>Tags — CX Care</div>
+                  <div style={{ fontWeight: 700, fontSize: 17, color: C.navy, marginBottom: 6 }}>Tags — {adminMailbox?.name}</div>
                   <div style={{ fontSize: 12, color: '#888', marginBottom: 16 }}>
                     <strong>Demo:</strong> Delete a tag here to trigger PRD Edge Case 1 — then go to Agent View and apply a macro that references that tag.
                   </div>
@@ -2483,12 +2483,14 @@ export default function App() {
       />
       {bulkTemplateModal && (() => {
         const btMacro = macros.find(m => m.id === bulkTemplateModal.macroId)
+        const firstConvId = [...bulkTemplateModal.convIds][0]
+        const firstConv = conversations.find(c => c.id === firstConvId)
         const previewText = btMacro?.actions?.template
-          ? renderTokens(btMacro.actions.template, '[Recipient Name]')
+          ? renderTokens(btMacro.actions.template, firstConv?.from || 'Customer')
           : ''
         return (
           <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <div style={{ background: '#fff', borderRadius: 12, padding: 28, width: 480, maxHeight: '80vh', overflowY: 'auto', boxShadow: '0 8px 40px rgba(0,0,0,0.18)' }}>
+            <div style={{ background: '#fff', borderRadius: 12, padding: 28, width: 480, maxWidth: '95vw', maxHeight: '80vh', overflowY: 'auto', boxShadow: '0 8px 40px rgba(0,0,0,0.18)' }}>
               <div style={{ fontWeight: 700, fontSize: 15, color: C.navy, marginBottom: 4 }}>⚡ {bulkTemplateModal.macroName}</div>
               <div style={{ fontSize: 13, color: '#555', marginBottom: 14 }}>
                 This macro includes an email template. Apply to <strong>{bulkTemplateModal.convIds.size} conversation{bulkTemplateModal.convIds.size !== 1 ? 's' : ''}</strong>?
